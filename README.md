@@ -55,91 +55,91 @@ python3 scripts/build_prompt.py examples/versus.json --style developer-schematic
 
 ## Gallery
 
-Fifteen pictures made with Gemini. Each one came from the hand-written prompt that its layout and style were taken from, so the words in a picture differ from the example files. The command under a picture builds the skill's own prompt for the same layout and style. Run the commands from `skills/infographic`. Pictures 4 and 8 have their footer line cropped. Steps and List have no picture yet.
+Fifteen pictures made with Gemini. Each one came from the hand-written prompt that its layout and style were taken from, so the words in a picture differ from the example files. The command under a picture builds the skill's own prompt for the same layout and style. Run the commands from `skills/infographic`. Pictures 8 and 11 have their footer line cropped. Steps and List have no picture yet.
 
 <table>
 <tr>
 <td width="50%" valign="top">
+<img src="examples/versus-iceberg-flat-vector-light.jpg" alt="Iceberg with three badges on the tip and four glowing chambers under the waterline">
+<br><b>1. Versus, iceberg, flat-vector</b>
+<br><code>python3 scripts/build_prompt.py examples/versus.json --layout iceberg --style flat-vector</code>
+</td>
+<td width="50%" valign="top">
+<img src="examples/versus-side-by-side-blueprint-dark.jpg" alt="Blueprint with a single gear and lever on the left and a clockwork engine on the right">
+<br><b>2. Versus, side-by-side, blueprint, dark</b>
+<br><code>python3 scripts/build_prompt.py examples/versus.json --style blueprint --theme dark</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="examples/versus-side-by-side-sketchnote-light.jpg" alt="Hand-drawn comparison with a toolbox on the left and a loop of doodles on the right">
+<br><b>3. Versus, side-by-side, sketchnote</b>
+<br><code>python3 scripts/build_prompt.py examples/versus.json --style sketchnote</code>
+</td>
+<td width="50%" valign="top">
+<img src="examples/levels-pyramid-glass-3d-dark.jpg" alt="Glowing frosted-glass pyramid on a dark background with callout cards on both sides">
+<br><b>4. Levels, pyramid, glass-3d, dark</b>
+<br><code>python3 scripts/build_prompt.py examples/levels.json --style glass-3d --theme dark</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <img src="examples/levels-pyramid-clean-editorial-light.jpg" alt="Five-tier pyramid in muted color blocks with callout labels on the right">
-<br><b>1. Levels, pyramid, clean-editorial. The default</b>
+<br><b>5. Levels, pyramid, clean-editorial. The default</b>
 <br><code>python3 scripts/build_prompt.py examples/levels.json</code>
 </td>
 <td width="50%" valign="top">
 <img src="examples/levels-staircase-clean-editorial-light.jpg" alt="Five colored steps rising from the bottom left to the top right">
-<br><b>2. Levels, staircase, clean-editorial</b>
+<br><b>6. Levels, staircase, clean-editorial</b>
 <br><code>python3 scripts/build_prompt.py examples/levels.json --layout staircase</code>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="examples/levels-pyramid-sketchnote-light.jpg" alt="Hand-drawn pyramid on a dot-grid page with pastel marker fills and doodles">
-<br><b>3. Levels, pyramid, sketchnote</b>
+<br><b>7. Levels, pyramid, sketchnote</b>
 <br><code>python3 scripts/build_prompt.py examples/levels.json --style sketchnote</code>
 </td>
 <td width="50%" valign="top">
 <img src="examples/levels-pyramid-academic-editorial-light.jpg" alt="Pyramid on ivory paper with a serif title, charcoal tiers and a crimson apex">
-<br><b>4. Levels, pyramid, academic-editorial</b>
+<br><b>8. Levels, pyramid, academic-editorial</b>
 <br><code>python3 scripts/build_prompt.py examples/levels.json --style academic-editorial</code>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="examples/levels-winding-path-sketchnote-light.jpg" alt="Hand-drawn winding path through five numbered stations with doodles">
-<br><b>5. Levels, winding-path, sketchnote, 16:9</b>
+<br><b>9. Levels, winding-path, sketchnote, 16:9</b>
 <br><code>python3 scripts/build_prompt.py examples/levels.json --layout winding-path --style sketchnote --ratio 16:9</code>
 </td>
 <td width="50%" valign="top">
 <img src="examples/levels-pyramid-whiteboard-sketch-light.jpg" alt="Sketchy whiteboard pyramid with cross-hatched pastel tiers and handwritten labels">
-<br><b>6. Levels, pyramid, whiteboard-sketch</b>
+<br><b>10. Levels, pyramid, whiteboard-sketch</b>
 <br><code>python3 scripts/build_prompt.py examples/levels.json --style whiteboard-sketch</code>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="examples/levels-pyramid-glass-3d-dark.jpg" alt="Glowing frosted-glass pyramid on a dark background with callout cards on both sides">
-<br><b>7. Levels, pyramid, glass-3d, dark</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --style glass-3d --theme dark</code>
-</td>
-<td width="50%" valign="top">
 <img src="examples/levels-pyramid-table-consulting-slide-light.jpg" alt="Presentation slide with a blue pyramid on the left and a five-row table on the right">
-<br><b>8. Levels, pyramid-table, consulting-slide</b>
+<br><b>11. Levels, pyramid-table, consulting-slide</b>
 <br><code>python3 scripts/build_prompt.py examples/levels.json --layout pyramid-table --style consulting-slide</code>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
-<img src="examples/versus-side-by-side-sketchnote-light.jpg" alt="Hand-drawn comparison with a toolbox on the left and a loop of doodles on the right">
-<br><b>9. Versus, side-by-side, sketchnote</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --style sketchnote</code>
-</td>
-<td width="50%" valign="top">
-<img src="examples/versus-iceberg-flat-vector-light.jpg" alt="Iceberg with three badges on the tip and four glowing chambers under the waterline">
-<br><b>10. Versus, iceberg, flat-vector</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --layout iceberg --style flat-vector</code>
+<img src="examples/versus-side-by-side-developer-schematic-light.jpg" alt="Light schematic with a code block on the left and a four-stage loop on the right">
+<br><b>12. Versus, side-by-side, developer-schematic</b>
+<br><code>python3 scripts/build_prompt.py examples/versus.json --style developer-schematic</code>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="examples/versus-diagonal-swiss-poster-light.jpg" alt="Typographic poster with a black block at the top left and a red block at the bottom right">
-<br><b>11. Versus, diagonal, swiss-poster</b>
+<br><b>13. Versus, diagonal, swiss-poster</b>
 <br><code>python3 scripts/build_prompt.py examples/versus.json --layout diagonal --style swiss-poster</code>
 </td>
 <td width="50%" valign="top">
 <img src="examples/versus-side-by-side-isometric-light.jpg" alt="Two isometric platforms: one robot arm on the left and a small factory on the right">
-<br><b>12. Versus, side-by-side, isometric</b>
+<br><b>14. Versus, side-by-side, isometric</b>
 <br><code>python3 scripts/build_prompt.py examples/versus.json --style isometric</code>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<img src="examples/versus-side-by-side-developer-schematic-light.jpg" alt="Light schematic with a code block on the left and a four-stage loop on the right">
-<br><b>13. Versus, side-by-side, developer-schematic</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --style developer-schematic</code>
-</td>
-<td width="50%" valign="top">
-<img src="examples/versus-side-by-side-blueprint-dark.jpg" alt="Blueprint with a single gear and lever on the left and a clockwork engine on the right">
-<br><b>14. Versus, side-by-side, blueprint, dark</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --style blueprint --theme dark</code>
 </td>
 </tr>
 <tr>
