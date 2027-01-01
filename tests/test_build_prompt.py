@@ -342,8 +342,8 @@ class RepositoryCheck(unittest.TestCase):
         self.expect_failure("examples/stray.jpg", "not shown in the README gallery")
 
     def test_a_gallery_command_that_does_not_build_fails(self):
-        self.edit("README.md", "examples/versus.json --layout iceberg --style flat-vector`",
-                  "examples/versus.json --layout glacier --style flat-vector`")
+        self.edit("README.md", "examples/versus.json --layout iceberg --style flat-vector</code>",
+                  "examples/versus.json --layout glacier --style flat-vector</code>")
         self.expect_failure("README.md", "does not build", 'no versus layout named "glacier"')
 
     def test_a_stale_readme_sample_fails(self):

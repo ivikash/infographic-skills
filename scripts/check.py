@@ -30,7 +30,7 @@ LEFTOVER = re.compile(r"\{[a-z][a-z0-9_]*\}|\[\[|\]\]")
 LETTER_CASE = re.compile(r"capital|upper.?case|all.caps|lower.?case", re.I)
 SAMPLE = re.compile(r"(<!-- sample:start -->\n).*?(<!-- sample:end -->)", re.S)
 GALLERY_PICTURE = re.compile(r'<img src="(examples/[^"]+)"')
-GALLERY_COMMAND = re.compile(r"`python3 scripts/build_prompt\.py ([^`]+)`")
+GALLERY_COMMAND = re.compile(r"<code>python3 scripts/build_prompt\.py ([^<]+)</code>")
 TEXT_SUFFIXES = {".md", ".json", ".py", ".txt", ".yml", ".yaml"}
 
 TYPE_KEYS = ("name", "summary", "groups", "points", "default_layout")
