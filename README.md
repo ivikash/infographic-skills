@@ -13,46 +13,6 @@ The skill draws four types of infographic.
 
 Every layout works with every style. The default style is `clean-editorial` in the light theme. The others are optional and picked by name: `sketchnote`, `whiteboard-sketch`, `glass-3d`, `consulting-slide`, `academic-editorial`, `developer-schematic`, `blueprint`, `flat-vector`, `swiss-poster`, `isometric` and `tech-gradient`. Each has a light and a dark theme. The full list with one line per entry is in [CATALOG.md](skills/infographic/CATALOG.md).
 
-## Example
-
-The content is one small JSON file. The example below is [examples/levels.json](skills/infographic/examples/levels.json), cut to two of its five points:
-
-```json
-{
-  "type": "levels",
-  "title": "THE 5 LEVELS OF AI",
-  "points": [
-    { "title": "Chatbots", "text": "Answers direct prompts using conversational pattern matching.", "icon": "a speech bubble" },
-    { "title": "Reasoners", "text": "Solves complex logic, math and coding problems step by step.", "icon": "a brain with gears" }
-  ]
-}
-```
-
-With nothing else named, the skill builds this prompt from the full file:
-
-<!-- sample:start -->
-```text
-Create a clean, modern editorial vector infographic titled "THE 5 LEVELS OF AI" in bold sans-serif type at the top.
-Design a large, centered 5-tier pyramid that rises from a wide foundation at the bottom to a sharp apex at the top. Level 1 is the base and Level 5 is the apex. Each tier is a distinct muted color block with a minimalist vector icon inside it. Put the title and the description of each level in a callout label beside its tier, connected by thin leader lines.
-- Level 5: Organizations & AGI (a minimalist vector icon of a network of nodes): Coordinates autonomous multi-agent systems at full enterprise scale.
-- Level 4: Innovators (a minimalist vector icon of a lightbulb and a flask): Discovers novel solutions, research and complex strategies.
-- Level 3: Autonomous Agents (a minimalist vector icon of a compass and a wrench): Plans multi-step workflows, calls tools and executes tasks independently.
-- Level 2: Reasoners (a minimalist vector icon of a brain with gears): Solves complex logic, math and coding problems step by step.
-- Level 1: Chatbots (a minimalist vector icon of a speech bubble): Answers direct prompts using conversational pattern matching.
-Style: Modern editorial vector design with crisp sans-serif typography, a clean balanced layout, generous whitespace and subtle drop shadows. Warm off-white paper background, dark charcoal text, and a muted palette of slate gray, soft teal, steel blue, warm amber and coral red. 4:5 vertical aspect ratio.
-Text: spell the title and every label exactly as written here, keep all text sharp and readable, and add no other words, logos or watermarks.
-```
-<!-- sample:end -->
-
-Name a layout, a style, a theme or a ratio to change the picture and keep the words:
-
-```bash
-cd skills/infographic
-python3 scripts/build_prompt.py examples/levels.json --layout staircase --style sketchnote
-python3 scripts/build_prompt.py examples/versus.json --layout iceberg --style flat-vector --theme dark
-python3 scripts/build_prompt.py examples/versus.json --style developer-schematic --ratio 16:9
-```
-
 ## Gallery
 
 Fifteen pictures made with Gemini. Each one came from the hand-written prompt that its layout and style were taken from, so the words in a picture differ from the example files. The command under a picture builds the skill's own prompt for the same layout and style. Run the commands from `skills/infographic`. Pictures 8 and 11 have their footer line cropped. Steps and List have no picture yet.
@@ -151,6 +111,46 @@ Fifteen pictures made with Gemini. Each one came from the hand-written prompt th
 <td width="50%"></td>
 </tr>
 </table>
+
+## Example
+
+The content is one small JSON file. The example below is [examples/levels.json](skills/infographic/examples/levels.json), cut to two of its five points:
+
+```json
+{
+  "type": "levels",
+  "title": "THE 5 LEVELS OF AI",
+  "points": [
+    { "title": "Chatbots", "text": "Answers direct prompts using conversational pattern matching.", "icon": "a speech bubble" },
+    { "title": "Reasoners", "text": "Solves complex logic, math and coding problems step by step.", "icon": "a brain with gears" }
+  ]
+}
+```
+
+With nothing else named, the skill builds this prompt from the full file:
+
+<!-- sample:start -->
+```text
+Create a clean, modern editorial vector infographic titled "THE 5 LEVELS OF AI" in bold sans-serif type at the top.
+Design a large, centered 5-tier pyramid that rises from a wide foundation at the bottom to a sharp apex at the top. Level 1 is the base and Level 5 is the apex. Each tier is a distinct muted color block with a minimalist vector icon inside it. Put the title and the description of each level in a callout label beside its tier, connected by thin leader lines.
+- Level 5: Organizations & AGI (a minimalist vector icon of a network of nodes): Coordinates autonomous multi-agent systems at full enterprise scale.
+- Level 4: Innovators (a minimalist vector icon of a lightbulb and a flask): Discovers novel solutions, research and complex strategies.
+- Level 3: Autonomous Agents (a minimalist vector icon of a compass and a wrench): Plans multi-step workflows, calls tools and executes tasks independently.
+- Level 2: Reasoners (a minimalist vector icon of a brain with gears): Solves complex logic, math and coding problems step by step.
+- Level 1: Chatbots (a minimalist vector icon of a speech bubble): Answers direct prompts using conversational pattern matching.
+Style: Modern editorial vector design with crisp sans-serif typography, a clean balanced layout, generous whitespace and subtle drop shadows. Warm off-white paper background, dark charcoal text, and a muted palette of slate gray, soft teal, steel blue, warm amber and coral red. 4:5 vertical aspect ratio.
+Text: spell the title and every label exactly as written here, keep all text sharp and readable, and add no other words, logos or watermarks.
+```
+<!-- sample:end -->
+
+Name a layout, a style, a theme or a ratio to change the picture and keep the words:
+
+```bash
+cd skills/infographic
+python3 scripts/build_prompt.py examples/levels.json --layout staircase --style sketchnote
+python3 scripts/build_prompt.py examples/versus.json --layout iceberg --style flat-vector --theme dark
+python3 scripts/build_prompt.py examples/versus.json --style developer-schematic --ratio 16:9
+```
 
 ## Install
 
