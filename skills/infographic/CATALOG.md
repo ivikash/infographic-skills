@@ -10,8 +10,10 @@ With nothing named, the style is `clean-editorial`, the theme is `light`, the ra
 
 | # | Type | What it holds | Groups | Points in a group | Default layout |
 |---|---|---|---|---|---|
-| 1 | `levels` | Ordered points that climb from the lowest to the highest. | 1 | 3 to 7 | `pyramid` |
-| 2 | `versus` | Two things compared, each with its own short labels. | 2 | 2 to 5 | `side-by-side` |
+| 1 | `levels` | Points ranked from the lowest to the highest. | 1 | 3 to 7 | `pyramid` |
+| 2 | `list` | Points of equal weight, in no order. | 1 | 3 to 9 | `grid` |
+| 3 | `steps` | Actions done in order, from the first to the last. | 1 | 3 to 8 | `flow` |
+| 4 | `versus` | Two things side by side, each with its own short labels. | 2 | 2 to 5 | `side-by-side` |
 
 ## Layouts
 
@@ -21,10 +23,17 @@ With nothing named, the style is `clean-editorial`, the theme is `light`, the ra
 | 2 | `levels` | `pyramid-table` | A pyramid on the left and a table on the right, one row level with each tier. |
 | 3 | `levels` | `staircase` | An ascending staircase with one step per level, lowest at the bottom left. |
 | 4 | `levels` | `winding-path` | A winding path that climbs through one station per level. |
-| 5 | `versus` | `before-after` | A left-to-right progression from the first group to the second, joined by a large arrow. |
-| 6 | `versus` | `diagonal` | A poster grid with the first group at the top left and the second at the bottom right. |
-| 7 | `versus` | `iceberg` | One iceberg, with the first group as the tip and the second as the mass under water. |
-| 8 | `versus` | `side-by-side` | Two equal halves with a divider down the middle. |
+| 5 | `list` | `grid` | Equal cards in a tidy grid, with no numbers. |
+| 6 | `list` | `hub` | Equal nodes placed evenly around one central hub. |
+| 7 | `list` | `rows` | Equal horizontal rows down the page, each with an icon at its left end. |
+| 8 | `steps` | `cycle` | A circle of stops, for a process that starts again after its last step. |
+| 9 | `steps` | `flow` | Numbered cards from top to bottom, each leading down to the next. |
+| 10 | `steps` | `timeline` | One horizontal track with a stop per step, read from left to right. |
+| 11 | `steps` | `winding-path` | A road that snakes across the page and passes one stop per step. |
+| 12 | `versus` | `before-after` | A left-to-right progression from the first group to the second, joined by a large arrow. |
+| 13 | `versus` | `diagonal` | A poster grid with the first group at the top left and the second at the bottom right. |
+| 14 | `versus` | `iceberg` | One iceberg, with the first group as the tip and the second as the mass under water. |
+| 15 | `versus` | `side-by-side` | Two equal halves with a divider down the middle. |
 
 ## Styles
 

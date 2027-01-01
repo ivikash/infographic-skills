@@ -1,6 +1,6 @@
 ---
 name: versus
-summary: Two things compared, each with its own short labels.
+summary: Two things side by side, each with its own short labels.
 groups: 2
 points: 2-5
 default_layout: side-by-side
@@ -8,7 +8,7 @@ default_layout: side-by-side
 
 ## Use when
 
-Two things are set against each other: two tools, two approaches, before and after. Each of the two is a group with a name and a few labels. A comparison of three or more things is not Versus.
+Two things are shown side by side, each as a group with a name and a few labels. They can be two tools, two approaches, before and after, or two sets a reader should see together. When the two are a pair and not opposed, keep the `side-by-side` layout, because every other Versus layout says how the two relate. Three or more things side by side are not Versus.
 
 ## Content
 

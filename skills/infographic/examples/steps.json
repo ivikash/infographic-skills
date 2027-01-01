@@ -1,0 +1,37 @@
+{
+  "type": "steps",
+  "title": "HOW TO FINE-TUNE A MODEL",
+  "points": [
+    {
+      "title": "Define the Task",
+      "text": "Write down the target behavior and the metric that proves it.",
+      "icon": "a target"
+    },
+    {
+      "title": "Prepare the Data",
+      "text": "Collect clean, representative examples and hold out a test set.",
+      "icon": "a stack of documents"
+    },
+    {
+      "title": "Choose a Base Model",
+      "text": "Pick a pretrained model and decide between full and adapter tuning.",
+      "icon": "a cube"
+    },
+    {
+      "title": "Train Carefully",
+      "text": "Use a low learning rate, few epochs and early stopping.",
+      "icon": "a dial"
+    },
+    {
+      "title": "Evaluate",
+      "text": "Score on held-out data and compare against the untuned model.",
+      "icon": "a checklist"
+    },
+    {
+      "title": "Deploy and Monitor",
+      "text": "Ship it, watch real inputs for drift and retrain when quality drops.",
+      "icon": "a rocket"
+    }
+  ],
+  "takeaway": "If results are weak, go back and fix the data."
+}

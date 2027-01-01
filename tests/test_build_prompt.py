@@ -85,6 +85,37 @@ class BuildLevels(unittest.TestCase):
         self.assertIn('titled "Use {fill} and [[this]]"', prompt)
 
 
+class BuildStepsAndList(unittest.TestCase):
+    def test_steps_are_numbered_first_to_last(self):
+        prompt = builder.build(example("steps"))
+        self.assertIn("Stack six cards", prompt)
+        self.assertIn("- Step 1: Define the Task (a minimalist vector icon of a target):", prompt)
+        self.assertLess(prompt.index("- Step 1:"), prompt.index("- Step 6:"))
+        self.assertNotIn("Level", prompt)
+
+    def test_every_steps_layout_keeps_the_order(self):
+        for layout in builder.available(SKILL / "layouts" / "steps"):
+            prompt = builder.build(example("steps"), layout=layout)
+            self.assertLess(prompt.index("- Step 1:"), prompt.index("- Step 6:"), layout)
+
+    def test_a_list_has_no_numbers_and_takes_nine_points(self):
+        content = example("list")
+        prompt = builder.build(content)
+        self.assertIn("Arrange nine equal cards", prompt)
+        self.assertIn("- Process: The steps of a workflow or a how-to, in order.", prompt)
+        for word in ("Level 1", "Step 1"):
+            self.assertNotIn(word, prompt)
+        content["points"].append("One too many")
+        with self.assertRaises(builder.Problem) as caught:
+            builder.build(content)
+        self.assertIn("3 to 9 points", str(caught.exception))
+
+    def test_every_type_has_an_example_that_builds_with_every_layout(self):
+        for kind in builder.available(SKILL / "types"):
+            for layout in builder.available(SKILL / "layouts" / kind):
+                self.assertIn("Style:", builder.build(example(kind), layout=layout), f"{kind} {layout}")
+
+
 class BuildVersus(unittest.TestCase):
     def test_default_is_side_by_side_with_both_groups(self):
         prompt = builder.build(example("versus"))
@@ -157,7 +188,7 @@ class Problems(unittest.TestCase):
     def test_unknown_names_list_what_exists(self):
         self.assertIn("Available: academic-editorial", self.problem(THREE, style="nope"))
         self.assertIn("Available: pyramid", self.problem(THREE, layout="iceberg"))
-        self.assertIn("Available: levels, versus", self.problem(dict(THREE, type="timeline")))
+        self.assertIn("Available: levels, list, steps, versus", self.problem(dict(THREE, type="timeline")))
 
     def test_content_limits(self):
         self.assertIn("3 to 7 points", self.problem(dict(THREE, points=["a", "b"])))
@@ -286,6 +317,10 @@ class RepositoryCheck(unittest.TestCase):
         self.assertIn("`watercolor`", catalog)
         content = dict(THREE)
         self.assertIn("Style:", builder.build(content, style="watercolor", root=new.parent.parent))
+
+    def test_a_type_missing_from_the_skill_description_fails(self):
+        self.edit("skills/infographic/SKILL.md", "Steps (a how-to or process in order), ", "")
+        self.expect_failure("SKILL.md", "must name the type `steps`")
 
     def test_a_stale_readme_sample_fails(self):
         self.edit("skills/infographic/styles/clean-editorial.md", "subtle drop shadows", "soft shadows")

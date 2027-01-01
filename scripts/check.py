@@ -199,7 +199,7 @@ class Check:
                             if text and text not in prompt:
                                 self.failures.append(f'{combo}: "{text}" is missing from the prompt')
 
-    def check_skill_header(self):
+    def check_skill_header(self, types):
         path = self.skill / "SKILL.md"
         meta, _ = self.builder.read_definition(path)
         if meta.get("name") != SKILL_NAME:
@@ -207,6 +207,9 @@ class Check:
         description = meta.get("description", "")
         if not description or len(description) > MAX_DESCRIPTION:
             self.fail(path, f"`description:` must hold 1 to {MAX_DESCRIPTION} characters")
+        for name in types:
+            if not re.search(rf"(?<![a-z]){re.escape(name)}(?![a-z])", description.lower()):
+                self.fail(path, f"`description:` must name the type `{name}`, or no agent loads the skill for it")
 
     def check_blocked_words(self):
         """No company, publication, studio, designer, product or typeface names."""
@@ -257,7 +260,7 @@ def main(argv=None):
     check = Check(Path(args.root).resolve())
     types = check.check_definitions()
     check.check_defaults()
-    check.check_skill_header()
+    check.check_skill_header(types)
     check.check_blocked_words()
     if not check.failures:
         check.check_builds(types)

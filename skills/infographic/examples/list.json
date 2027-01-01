@@ -1,0 +1,16 @@
+{
+  "type": "list",
+  "title": "9 TYPES OF INFOGRAPHIC",
+  "points": [
+    { "title": "Process", "text": "The steps of a workflow or a how-to, in order." },
+    { "title": "Statistical", "text": "Survey results and numbers shown as charts." },
+    { "title": "Informational", "text": "One topic explained in short sections." },
+    { "title": "Timeline", "text": "Events placed in order of date." },
+    { "title": "Geographic", "text": "Data shown by place on a map." },
+    { "title": "Comparison", "text": "Two or more options side by side." },
+    { "title": "Hierarchical", "text": "Levels ranked from the base to the top." },
+    { "title": "List", "text": "Tips or items of equal weight." },
+    { "title": "Resume", "text": "One person's skills and experience." }
+  ],
+  "takeaway": "Pick the type that matches the shape of your content."
+}

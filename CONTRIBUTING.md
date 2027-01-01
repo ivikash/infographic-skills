@@ -34,13 +34,14 @@ A layout belongs to one type and works with every style.
 
 ## Add a type
 
-Add a type when no existing type can hold the content without saying something false about it. A list with no order is the first candidate: a pyramid would give it an order it does not have.
+Add a type when no existing type can hold the content without saying something false about it. Steps and List were added this way. A pyramid would rank the last step of a how-to above the first, and would give a set of tips an order it does not have. Events with dates and charts of numbers are the next candidates.
 
 1. Copy the template: `cp templates/type.md skills/infographic/types/<name>.md`
-2. Fill `groups:`, `points:`, `## Use when`, `## Content` and the line that lists one point.
+2. Fill `groups:`, `points:`, `## Use when`, `## Content` and the line that lists one point. In `## Use when`, say which nearby content belongs to another type.
 3. Add at least one layout in `skills/infographic/layouts/<name>/` and name it in `default_layout:`.
 4. Add `skills/infographic/examples/<name>.json`, a small real example.
-5. Run `python3 scripts/check.py --write`, read one prompt, and open a pull request.
+5. Name the type in the `description:` line of `skills/infographic/SKILL.md`. An agent reads only that line when it decides whether to load the skill.
+6. Run `python3 scripts/check.py --write`, read one prompt, and open a pull request.
 
 ## Rules the check enforces
 

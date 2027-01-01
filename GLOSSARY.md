@@ -45,9 +45,17 @@ The text handed to an image model. The prompt is the one output the skill always
 _Avoid_: Instruction, spec
 
 **Levels**:
-The type for points with a real order from lowest to highest.
-_Avoid_: List, hierarchy, multiple points
+The type for points ranked from lowest to highest, each building on the one below.
+_Avoid_: Hierarchy, tiers, ladder
+
+**Steps**:
+The type for actions done one after another. The order is an order in time, with no rank.
+_Avoid_: Process, how-to, sequence
+
+**List**:
+The type for points of equal weight in no order.
+_Avoid_: Tips, bullets, multiple points
 
 **Versus**:
-The type for exactly two groups set against each other.
+The type for exactly two groups shown side by side, opposed or paired.
 _Avoid_: Comparison, side-by-side (that is a layout)

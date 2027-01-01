@@ -2,12 +2,14 @@
 
 An [Agent Skill](https://agentskills.io) that turns a topic into a prompt for an image model, and into the picture when your agent has an image tool. You give the points. The skill picks the drawing and the look, and writes a prompt that spells every label the way you wrote it.
 
-The skill starts with two types of infographic.
+The skill draws four types of infographic.
 
 | # | Type | For | Layouts |
 |---|---|---|---|
-| 1 | Levels | Points with a real order, lowest to highest | `pyramid`, `pyramid-table`, `staircase`, `winding-path` |
-| 2 | Versus | Two things compared | `side-by-side`, `iceberg`, `before-after`, `diagonal` |
+| 1 | Levels | Points ranked from lowest to highest | `pyramid`, `pyramid-table`, `staircase`, `winding-path` |
+| 2 | Steps | A how-to or a process, in order | `flow`, `timeline`, `winding-path`, `cycle` |
+| 3 | List | Points of equal weight, in no order | `grid`, `hub`, `rows` |
+| 4 | Versus | Two things side by side | `side-by-side`, `iceberg`, `before-after`, `diagonal` |
 
 Every layout works with every style. The default style is `clean-editorial` in the light theme. The others are optional and picked by name: `sketchnote`, `whiteboard-sketch`, `glass-3d`, `consulting-slide`, `academic-editorial`, `developer-schematic`, `blueprint`, `flat-vector`, `swiss-poster`, `isometric` and `tech-gradient`. Each has a light and a dark theme. The full list with one line per entry is in [CATALOG.md](skills/infographic/CATALOG.md).
 
@@ -74,8 +76,9 @@ Ask in plain words. The agent loads the skill when the request matches.
 
 ```text
 Make an infographic of the four stages of team maturity.
+Make an infographic: how to fine-tune a model.
+Make an infographic of my seven tips for better code reviews, as a sketchnote.
 Make a "monolith vs microservices" infographic as an iceberg, dark theme.
-Give me the prompt for a sketchnote staircase of these five levels: ...
 ```
 
 ## Contribute
@@ -86,7 +89,7 @@ A contribution is one Markdown file. No code changes.
 |---|---|---|---|
 | 1 | A style, such as watercolor or pixel art | `skills/infographic/styles/<name>.md` | [templates/style.md](templates/style.md) |
 | 2 | A layout, such as a ladder or a tug of war | `skills/infographic/layouts/<type>/<name>.md` | [templates/layout.md](templates/layout.md) |
-| 3 | A type, such as a list or a timeline | A type file, one layout and one example | [templates/type.md](templates/type.md) |
+| 3 | A type, such as a timeline of dates or a chart of numbers | A type file, one layout and one example | [templates/type.md](templates/type.md) |
 
 Then run one command. The command checks your file, builds a prompt for every type, layout, style and theme, and updates the catalog:
 

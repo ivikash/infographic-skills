@@ -1,6 +1,6 @@
 ---
 name: levels
-summary: Ordered points that climb from the lowest to the highest.
+summary: Points ranked from the lowest to the highest.
 groups: 1
 points: 3-7
 default_layout: pyramid
@@ -8,7 +8,7 @@ default_layout: pyramid
 
 ## Use when
 
-The points have a real order: maturity stages, tiers, ranks, steps of growth. Point 1 is the lowest and the last point is the highest. A set of points with no order, such as seven unrelated tips, is not Levels, because a pyramid or a staircase would show an order that is not there.
+The points are ranked: maturity stages, tiers, grades of ability. Point 1 is the lowest and the last point is the highest, and each one builds on the one below. Actions done one after another are Steps, because a pyramid would rank the last action above the first. Points with no order are a List.
 
 ## Content
 
