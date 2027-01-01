@@ -6,7 +6,7 @@ medium: a sleek 3D isometric
 lettering: in clean sans-serif text at the top left
 fill: a translucent frosted-glass layer lit softly from within
 icon: a small glowing line icon
-line: clean horizontal callout lines
+line: clean glowing connector lines
 ---
 
 ## Look
