@@ -30,7 +30,8 @@ LEFTOVER = re.compile(r"\{[a-z][a-z0-9_]*\}|\[\[|\]\]")
 LETTER_CASE = re.compile(r"capital|upper.?case|all.caps|lower.?case", re.I)
 SAMPLE = re.compile(r"(<!-- sample:start -->\n).*?(<!-- sample:end -->)", re.S)
 GALLERY_PICTURE = re.compile(r'<img src="(examples/[^"]+)"')
-GALLERY_COMMAND = re.compile(r"<code>python3 scripts/build_prompt\.py ([^<]+)</code>")
+GALLERY_COMMAND = re.compile(r"<!-- command: python3 scripts/build_prompt\.py (.+?) -->")
+GALLERY_REQUEST = re.compile(r"<br>([A-Z][^<\n]+)\n<!-- command:")
 TEXT_SUFFIXES = {".md", ".json", ".py", ".txt", ".yml", ".yaml"}
 
 TYPE_KEYS = ("name", "summary", "groups", "points", "default_layout")
@@ -248,6 +249,8 @@ class Check:
         for path in sorted(folder.iterdir()) if folder.is_dir() else []:
             if f"examples/{path.name}" not in shown:
                 self.fail(path, "this picture is not shown in the README gallery")
+        if len(GALLERY_REQUEST.findall(section)) != len(shown):
+            self.fail(readme_path, "every gallery picture needs one request line above its command comment")
         for command in GALLERY_COMMAND.findall(section):
             arguments = shlex.split(command)
             arguments[0] = str(self.skill / arguments[0])

@@ -333,6 +333,10 @@ class RepositoryCheck(unittest.TestCase):
         self.assertEqual(sorted(p.name for p in (ROOT / "examples").iterdir()),
                          sorted(Path(p).name for p in pictures))
 
+    def test_a_gallery_picture_without_a_request_line_fails(self):
+        self.edit("README.md", "<br>Make an infographic of the 5 levels of AI as a staircase.\n", "")
+        self.expect_failure("README.md", "needs one request line")
+
     def test_a_gallery_picture_that_is_missing_fails(self):
         (self.copy / "examples" / "levels-staircase-clean-editorial-light.jpg").unlink()
         self.expect_failure("README.md", "which is not a file")
@@ -342,8 +346,8 @@ class RepositoryCheck(unittest.TestCase):
         self.expect_failure("examples/stray.jpg", "not shown in the README gallery")
 
     def test_a_gallery_command_that_does_not_build_fails(self):
-        self.edit("README.md", "examples/versus.json --layout iceberg --style flat-vector</code>",
-                  "examples/versus.json --layout glacier --style flat-vector</code>")
+        self.edit("README.md", "examples/versus.json --layout iceberg --style flat-vector -->",
+                  "examples/versus.json --layout glacier --style flat-vector -->")
         self.expect_failure("README.md", "does not build", 'no versus layout named "glacier"')
 
     def test_a_stale_readme_sample_fails(self):

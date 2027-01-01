@@ -15,98 +15,113 @@ Every layout works with every style. The default style is `clean-editorial` in t
 
 ## Gallery
 
-Fifteen pictures made with Gemini. Each one came from the hand-written prompt that its layout and style were taken from, so the words in a picture differ from the example files. The command under a picture builds the skill's own prompt for the same layout and style. Run the commands from `skills/infographic`. Pictures 9 and 11 have their footer line cropped. Steps and List have no picture yet.
+Fifteen pictures made with Gemini. The line under a picture is what you ask your agent to get that layout and style. Each picture came from the hand-written prompt that its layout and style were taken from, so its words differ from what the request gives you. Pictures 9 and 11 have their footer line cropped. Steps and List have no picture yet.
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <img src="examples/versus-iceberg-flat-vector-light.jpg" alt="Iceberg with three badges on the tip and four glowing chambers under the waterline">
 <br><b>1. Versus, iceberg, flat-vector</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --layout iceberg --style flat-vector</code>
+<br>Make an "AI skills vs AI agents" infographic as an iceberg, in the flat-vector style.
+<!-- command: python3 scripts/build_prompt.py examples/versus.json --layout iceberg --style flat-vector -->
 </td>
 <td width="50%" valign="top">
 <img src="examples/versus-side-by-side-sketchnote-light.jpg" alt="Hand-drawn comparison with a toolbox on the left and a loop of doodles on the right">
 <br><b>2. Versus, side-by-side, sketchnote</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --style sketchnote</code>
+<br>Make an "AI skills vs AI agents" infographic as a sketchnote.
+<!-- command: python3 scripts/build_prompt.py examples/versus.json --style sketchnote -->
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="examples/versus-side-by-side-blueprint-dark.jpg" alt="Blueprint with a single gear and lever on the left and a clockwork engine on the right">
 <br><b>3. Versus, side-by-side, blueprint, dark</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --style blueprint --theme dark</code>
+<br>Make an "AI skills vs AI agents" infographic in the blueprint style, dark theme.
+<!-- command: python3 scripts/build_prompt.py examples/versus.json --style blueprint --theme dark -->
 </td>
 <td width="50%" valign="top">
 <img src="examples/levels-pyramid-glass-3d-dark.jpg" alt="Glowing frosted-glass pyramid on a dark background with callout cards on both sides">
 <br><b>4. Levels, pyramid, glass-3d, dark</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --style glass-3d --theme dark</code>
+<br>Make an infographic of the 5 levels of AI in the glass-3d style, dark theme.
+<!-- command: python3 scripts/build_prompt.py examples/levels.json --style glass-3d --theme dark -->
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="examples/levels-pyramid-clean-editorial-light.jpg" alt="Five-tier pyramid in muted color blocks with callout labels on the right">
 <br><b>5. Levels, pyramid, clean-editorial. The default</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json</code>
+<br>Make an infographic of the 5 levels of AI.
+<!-- command: python3 scripts/build_prompt.py examples/levels.json -->
 </td>
 <td width="50%" valign="top">
 <img src="examples/levels-pyramid-sketchnote-light.jpg" alt="Hand-drawn pyramid on a dot-grid page with pastel marker fills and doodles">
 <br><b>6. Levels, pyramid, sketchnote</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --style sketchnote</code>
+<br>Make an infographic of the 5 levels of AI as a sketchnote.
+<!-- command: python3 scripts/build_prompt.py examples/levels.json --style sketchnote -->
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="examples/levels-winding-path-sketchnote-light.jpg" alt="Hand-drawn winding path through five numbered stations with doodles">
 <br><b>7. Levels, winding-path, sketchnote, 16:9</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --layout winding-path --style sketchnote --ratio 16:9</code>
+<br>Make an infographic of the 5 levels of AI as a winding path, in the sketchnote style, widescreen.
+<!-- command: python3 scripts/build_prompt.py examples/levels.json --layout winding-path --style sketchnote --ratio 16:9 -->
 </td>
 <td width="50%" valign="top">
 <img src="examples/levels-pyramid-whiteboard-sketch-light.jpg" alt="Sketchy whiteboard pyramid with cross-hatched pastel tiers and handwritten labels">
 <br><b>8. Levels, pyramid, whiteboard-sketch</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --style whiteboard-sketch</code>
+<br>Make an infographic of the 5 levels of AI in the whiteboard-sketch style.
+<!-- command: python3 scripts/build_prompt.py examples/levels.json --style whiteboard-sketch -->
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="examples/levels-pyramid-academic-editorial-light.jpg" alt="Pyramid on ivory paper with a serif title, charcoal tiers and a crimson apex">
 <br><b>9. Levels, pyramid, academic-editorial</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --style academic-editorial</code>
+<br>Make an infographic of the 5 levels of AI in the academic-editorial style.
+<!-- command: python3 scripts/build_prompt.py examples/levels.json --style academic-editorial -->
 </td>
 <td width="50%" valign="top">
 <img src="examples/levels-staircase-clean-editorial-light.jpg" alt="Five colored steps rising from the bottom left to the top right">
 <br><b>10. Levels, staircase, clean-editorial</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --layout staircase</code>
+<br>Make an infographic of the 5 levels of AI as a staircase.
+<!-- command: python3 scripts/build_prompt.py examples/levels.json --layout staircase -->
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="examples/levels-pyramid-table-consulting-slide-light.jpg" alt="Presentation slide with a blue pyramid on the left and a five-row table on the right">
 <br><b>11. Levels, pyramid-table, consulting-slide</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --layout pyramid-table --style consulting-slide</code>
+<br>Make an infographic of the 5 levels of AI with the pyramid-table layout, in the consulting-slide style.
+<!-- command: python3 scripts/build_prompt.py examples/levels.json --layout pyramid-table --style consulting-slide -->
 </td>
 <td width="50%" valign="top">
 <img src="examples/versus-side-by-side-developer-schematic-light.jpg" alt="Light schematic with a code block on the left and a four-stage loop on the right">
 <br><b>12. Versus, side-by-side, developer-schematic</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --style developer-schematic</code>
+<br>Make an "AI skills vs AI agents" infographic in the developer-schematic style.
+<!-- command: python3 scripts/build_prompt.py examples/versus.json --style developer-schematic -->
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="examples/versus-diagonal-swiss-poster-light.jpg" alt="Typographic poster with a black block at the top left and a red block at the bottom right">
 <br><b>13. Versus, diagonal, swiss-poster</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --layout diagonal --style swiss-poster</code>
+<br>Make an "AI skills vs AI agents" infographic with the diagonal layout, in the swiss-poster style.
+<!-- command: python3 scripts/build_prompt.py examples/versus.json --layout diagonal --style swiss-poster -->
 </td>
 <td width="50%" valign="top">
 <img src="examples/versus-side-by-side-isometric-light.jpg" alt="Two isometric platforms: one robot arm on the left and a small factory on the right">
 <br><b>14. Versus, side-by-side, isometric</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --style isometric</code>
+<br>Make an "AI skills vs AI agents" infographic in the isometric style.
+<!-- command: python3 scripts/build_prompt.py examples/versus.json --style isometric -->
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="examples/versus-before-after-tech-gradient-light.jpg" alt="A flat teal stage on the left, a large arrow, and a raised green platform on the right">
 <br><b>15. Versus, before-after, tech-gradient</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --layout before-after --style tech-gradient</code>
+<br>Make an "AI skills vs AI agents" infographic with the before-after layout, in the tech-gradient style.
+<!-- command: python3 scripts/build_prompt.py examples/versus.json --layout before-after --style tech-gradient -->
 </td>
 <td width="50%"></td>
 </tr>
@@ -198,7 +213,7 @@ python3 scripts/check.py --write
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has the steps. Do you have a prompt that made a good picture and no time to write the file? Open an issue with the "Propose a style" form and paste the prompt there.
 
-Steps and List have no picture in the gallery yet. A picture made from one of their prompts is welcome in a pull request: add the file to `examples/` and a row to the gallery table.
+Steps and List have no picture in the gallery yet. A picture made from one of their prompts is welcome in a pull request. Add the file to `examples/` and a cell to the gallery, with the request and the command in a comment beside it.
 
 ## How it fits together
 
