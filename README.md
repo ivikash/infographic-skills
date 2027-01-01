@@ -108,7 +108,8 @@ The repository has no gallery yet. A picture made from one of these prompts is w
 | 4 | `skills/infographic/styles/` | One file per style: five phrases, a look, a light palette and a dark one |
 | 5 | `skills/infographic/scripts/build_prompt.py` | Joins one type, one layout and one style into a prompt |
 | 6 | `scripts/check.py` | The check that runs on every pull request |
-| 7 | `GLOSSARY.md`, `docs/decisions.md` | The words used here, and why things are the way they are |
+| 7 | `tests/` | Tests of the script and of the check: `python3 -m unittest discover -s tests` |
+| 8 | `GLOSSARY.md`, `docs/decisions.md` | The words used here, and why things are the way they are |
 
 ## Author
 

@@ -17,3 +17,5 @@ jobs:
           persist-credentials: false
       - name: Check every file and build every prompt
         run: python3 scripts/check.py
+      - name: Test the builder and the check
+        run: python3 -m unittest discover -s tests -v

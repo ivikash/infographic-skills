@@ -10,7 +10,7 @@ Three words decide which file you write. [GLOSSARY.md](GLOSSARY.md) has the full
 | 2 | Layout | The drawing that holds the content of one type | `pyramid` |
 | 3 | Type | The shape of the content | `levels` |
 
-You need Python 3.8 or later and nothing else.
+You need Python 3.9 or later and nothing else.
 
 ## Add a style
 
