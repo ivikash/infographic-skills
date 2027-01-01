@@ -49,10 +49,11 @@ Add a type when no existing type can hold the content without saying something f
 | 1 | The file name is lower-case words joined by hyphens, and `name:` equals it | One name for one thing |
 | 2 | Every style has a `## Light` palette | Light is the default theme, so every style must work with no flag |
 | 3 | A style phrase has no full stop, and `## Look`, `## Light` and `## Dark` end with one | The phrases land inside sentences and the sections are sentences |
-| 4 | Every placeholder is one the script knows | A typo would otherwise reach the image model as `{fil}` |
-| 5 | No word from [scripts/blocked-words.txt](scripts/blocked-words.txt) | A style describes a look in plain words. It names no company, publication, studio, designer, product or typeface |
-| 6 | Every type builds with every layout, style and theme | A new file must not break a combination it has never seen |
-| 7 | `CATALOG.md` and the sample in `README.md` match the files | They are copies. `--write` refreshes them |
+| 4 | `lettering:` asks for no capitals | The prompt tells the image model to spell the title as written, so the content decides the letter case |
+| 5 | Every placeholder is one the script knows | A typo would otherwise reach the image model as `{fil}` |
+| 6 | No word from [scripts/blocked-words.txt](scripts/blocked-words.txt) | A style describes a look in plain words. It names no company, publication, studio, designer, product or typeface |
+| 7 | Every type builds with every layout, style and theme | A new file must not break a combination it has never seen |
+| 8 | `CATALOG.md` and the sample in `README.md` match the files | They are copies. `--write` refreshes them |
 
 The same check runs on every pull request.
 

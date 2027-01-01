@@ -12,7 +12,7 @@ The points have a real order: maturity stages, tiers, ranks, steps of growth. Po
 
 ## Content
 
-`title`, then `points` from lowest to highest. Each point has a `title`, and may have a `text` of one short sentence and an `icon`, a few words that name what to draw, such as "a speech bubble". `subtitle` and `takeaway` are optional.
+`type` is `levels`. Then `title`, and `points` from lowest to highest, three to seven of them. Each point has a `title`, and may have a `text` of one short sentence and an `icon`, a few words that name what to draw, such as "a speech bubble". `subtitle` and `takeaway` are optional.
 
 ## Point
 

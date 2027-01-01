@@ -3,7 +3,7 @@ name: clean-editorial
 summary: Plain editorial vector look on warm off-white. The default.
 ratio: 4:5
 medium: a clean, modern editorial vector
-lettering: in bold sans-serif capitals at the top
+lettering: in bold sans-serif type at the top
 fill: a distinct muted color block
 icon: a minimalist vector icon
 line: thin leader lines

@@ -260,6 +260,11 @@ class RepositoryCheck(unittest.TestCase):
                   "icon: a flat vector icon", "icon: a flat vector icon.")
         self.expect_failure("styles/flat-vector.md", "no full stop")
 
+    def test_lettering_that_asks_for_capitals_fails(self):
+        self.edit("skills/infographic/styles/sketchnote.md",
+                  "lettering: in bold marker lettering", "lettering: in bold marker capitals")
+        self.expect_failure("styles/sketchnote.md", "must not ask for capitals")
+
     def test_a_name_that_differs_from_the_file_name_fails(self):
         self.edit("skills/infographic/styles/isometric.md", "name: isometric", "name: iso")
         self.expect_failure("styles/isometric.md", "must equal the file name")

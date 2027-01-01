@@ -3,7 +3,7 @@ name: your-style-name
 summary: One line that says what the look is. It is shown in the catalog.
 ratio: 4:5
 medium: a clean, modern editorial vector
-lettering: in bold sans-serif capitals at the top
+lettering: in bold sans-serif type at the top
 fill: a distinct muted color block
 icon: a minimalist vector icon
 line: thin leader lines
@@ -17,6 +17,7 @@ How to fill this file. Text inside a comment like this one never reaches a promp
    must read well in the sentence shown here and must not end with a full stop.
    - medium     Create <medium> infographic titled "..."
    - lettering  ... titled "THE 5 LEVELS OF AI" <lettering>.
+                The content decides the letter case, so ask for no capitals here.
    - fill       Each tier is <fill>.
    - icon       ... with <icon> inside it.
    - line       ... connected by <line>.

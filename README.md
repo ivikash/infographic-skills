@@ -30,7 +30,7 @@ With nothing else named, the skill builds this prompt from the full file:
 
 <!-- sample:start -->
 ```text
-Create a clean, modern editorial vector infographic titled "THE 5 LEVELS OF AI" in bold sans-serif capitals at the top.
+Create a clean, modern editorial vector infographic titled "THE 5 LEVELS OF AI" in bold sans-serif type at the top.
 Design a large, centered 5-tier pyramid that rises from a wide foundation at the bottom to a sharp apex at the top. Level 1 is the base and Level 5 is the apex. Each tier is a distinct muted color block with a minimalist vector icon inside it. Put the title and the description of each level in a callout label beside its tier, connected by thin leader lines.
 - Level 5: Organizations & AGI (a minimalist vector icon of a network of nodes): Coordinates autonomous multi-agent systems at full enterprise scale.
 - Level 4: Innovators (a minimalist vector icon of a lightbulb and a flask): Discovers novel solutions, research and complex strategies.

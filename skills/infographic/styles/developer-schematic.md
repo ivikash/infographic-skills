@@ -3,7 +3,7 @@ name: developer-schematic
 summary: Developer architecture schematic with monospace labels and two accent colors.
 ratio: 16:9
 medium: a developer architecture schematic
-lettering: in monospace capitals at the top
+lettering: in bold monospace type at the top
 fill: a thin outlined panel with a faint tint
 icon: a small outlined glyph
 line: straight pipeline arrows

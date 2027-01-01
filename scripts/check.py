@@ -24,6 +24,7 @@ SKILL_NAME = "infographic"
 MAX_DESCRIPTION = 1024
 NAME = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
 LEFTOVER = re.compile(r"\{[a-z][a-z0-9_]*\}|\[\[|\]\]")
+LETTER_CASE = re.compile(r"capital|upper.?case|all.caps|lower.?case", re.I)
 SAMPLE = re.compile(r"(<!-- sample:start -->\n).*?(<!-- sample:end -->)", re.S)
 TEXT_SUFFIXES = {".md", ".json", ".py", ".txt", ".yml", ".yaml"}
 
@@ -84,6 +85,8 @@ class Check:
         for phrase in self.builder.STYLE_PHRASES:
             if meta.get(phrase, "").endswith("."):
                 self.fail(path, f"`{phrase}:` is a phrase inside a sentence, so no full stop")
+        if LETTER_CASE.search(meta.get("lettering", "")):
+            self.fail(path, "`lettering:` must not ask for capitals. The content decides the letter case")
         for section in STYLE_SENTENCES:
             if sections.get(section) and not sections[section].endswith("."):
                 self.fail(path, f"`## {section.capitalize()}` must end with a full stop")

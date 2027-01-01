@@ -24,9 +24,14 @@ Every prompt is built from three files and two switches.
 
 Run every command from the folder that holds this file.
 
-1. **Choose the type.** Levels when the points have a real order from lowest to highest. Versus when exactly two things are compared. Read `types/<type>.md` for its fields and limits. When the content fits neither, say which type is nearest and what would have to change, and stop there. Done when the content matches the "Use when" section of one type file.
+1. **Choose the type.** Read the "Use when" section of each file in `types/`. Levels is for points with a real order from lowest to highest. Versus is for exactly two things compared. When the content fits neither, tell the person which type is nearest and what in the content would have to change, then wait for their answer. Done when the content matches the "Use when" section of one type file, or the person has that reply.
 
-2. **Write the content** as a JSON file with the fields of that type. `examples/levels.json` and `examples/versus.json` show the shape. The words in the content are the words drawn in the picture, so keep them short. A title has at most 8 words, a point title at most 4 and a point text at most 14. Take the facts from the person's notes, and name in your reply every point you added yourself. Done when the number of points is inside the limits of the type and every point has a title.
+2. **Write the content** as a JSON file with the fields of that type, in any folder. `examples/levels.json` and `examples/versus.json` show the shape.
+   - The words in the content are the words drawn in the picture, in the letter case you write them. Keep them short: a title has at most 8 words, a point title or label at most 4 and a point text at most 14. Count them yourself, because the script checks only the number of points.
+   - Take the facts from the person's notes. Name in your reply the title and every point you wrote yourself.
+   - Leave `icon` and `visual` out when the notes name no drawing. The layout and the style then choose one.
+
+   Done when the number of points in each group is inside the limits of the type, and every point is a label or has a title.
 
 3. **Choose the layout, style, theme and ratio.** Words in the request decide. "As a staircase" is a layout and "sketchnote" is a style. "Dark" is a theme and "widescreen" is the ratio `16:9`. Pass a flag only for what the request names. Everything else keeps its default.
 
@@ -37,7 +42,7 @@ Run every command from the folder that holds this file.
    python3 scripts/build_prompt.py content.json --layout staircase --style sketchnote --theme dark --ratio 16:9
    ```
 
-   Exit code 2 prints the one thing to fix. Fix it and build again. Without Python, fill the lines under "Prompt order" in `CATALOG.md` by hand from the same three files. Done when the prompt holds the title and every point title exactly as written in the content.
+   Give the path of your content file in place of `content.json`. The script prints the prompt and exits with code 0. Exit code 2 prints the one thing to fix. Fix it and build again. Without Python, fill the lines under "Prompt order" in `CATALOG.md` by hand from the same three files. Done when the prompt holds the title and every point title exactly as written in the content.
 
 5. **Deliver.** Show the prompt in a code block, under one line that names the type, layout, style, theme and ratio used.
    - With an image tool: generate the image from the prompt unchanged and show both. Then look at the image and compare the title, the number of points and every label with the content. On a difference, generate a second time, then report what still differs.
