@@ -1,0 +1,31 @@
+{
+  "type": "levels",
+  "title": "THE 5 LEVELS OF AI",
+  "points": [
+    {
+      "title": "Chatbots",
+      "text": "Answers direct prompts using conversational pattern matching.",
+      "icon": "a speech bubble"
+    },
+    {
+      "title": "Reasoners",
+      "text": "Solves complex logic, math and coding problems step by step.",
+      "icon": "a brain with gears"
+    },
+    {
+      "title": "Autonomous Agents",
+      "text": "Plans multi-step workflows, calls tools and executes tasks independently.",
+      "icon": "a compass and a wrench"
+    },
+    {
+      "title": "Innovators",
+      "text": "Discovers novel solutions, research and complex strategies.",
+      "icon": "a lightbulb and a flask"
+    },
+    {
+      "title": "Organizations & AGI",
+      "text": "Coordinates autonomous multi-agent systems at full enterprise scale.",
+      "icon": "a network of nodes"
+    }
+  ]
+}

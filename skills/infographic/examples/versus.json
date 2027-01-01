@@ -1,0 +1,18 @@
+{
+  "type": "versus",
+  "title": "AI SKILLS vs AI AGENTS",
+  "groups": [
+    {
+      "name": "AI SKILLS",
+      "visual": "a simple toolbox and a straight arrow from A to B",
+      "points": ["Does ONE job well", "Follows strict rules", "Waits for your prompt"]
+    },
+    {
+      "name": "AI AGENTS",
+      "visual": "a central robot connected to a map, a magnifying glass and a checklist with looping arrows",
+      "points": ["Figures out the steps", "Uses multiple skills", "Adapts when stuck"]
+    }
+  ],
+  "bridge": "Adding memory, planning and loops",
+  "takeaway": "Skills are the tools. Agents are the builders."
+}

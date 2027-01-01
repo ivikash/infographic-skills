@@ -1,0 +1,24 @@
+# One word or phrase per line. scripts/check.py fails when a file in this
+# repository contains one of them, whatever the letter case.
+#
+# The rule behind the list: a style, layout or type describes a look in plain
+# words. It never names a company, a publication, a studio, a designer, a
+# product or a typeface. Add a line here when a review finds a new one.
+mckinsey
+bcg
+deloitte
+harvard
+hbr
+kurzgesagt
+stripe press
+excalidraw
+virgil
+helvetica
+arial
+brockmann
+pixar
+disney
+ghibli
+lego
+ikea
+figma
