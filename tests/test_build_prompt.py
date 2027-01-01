@@ -322,6 +322,30 @@ class RepositoryCheck(unittest.TestCase):
         self.edit("skills/infographic/SKILL.md", "Steps (a how-to or process in order), ", "")
         self.expect_failure("SKILL.md", "must name the type `steps`")
 
+    def test_the_gallery_has_a_picture_and_a_command_in_every_row(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        section = readme.partition("\n## Gallery\n")[2].partition("\n## ")[0]
+        pictures = check.GALLERY_PICTURE.findall(section)
+        commands = check.GALLERY_COMMAND.findall(section)
+        self.assertGreater(len(pictures), 0)
+        self.assertEqual(len(pictures), len(commands))
+        self.assertEqual(len(pictures), len(set(pictures)))
+        self.assertEqual(sorted(p.name for p in (ROOT / "examples").iterdir()),
+                         sorted(Path(p).name for p in pictures))
+
+    def test_a_gallery_picture_that_is_missing_fails(self):
+        (self.copy / "examples" / "levels-staircase-clean-editorial-light.jpg").unlink()
+        self.expect_failure("README.md", "which is not a file")
+
+    def test_a_picture_that_the_gallery_does_not_show_fails(self):
+        (self.copy / "examples" / "stray.jpg").write_bytes(b"x")
+        self.expect_failure("examples/stray.jpg", "not shown in the README gallery")
+
+    def test_a_gallery_command_that_does_not_build_fails(self):
+        self.edit("README.md", "examples/versus.json --layout iceberg --style flat-vector`",
+                  "examples/versus.json --layout glacier --style flat-vector`")
+        self.expect_failure("README.md", "does not build", 'no versus layout named "glacier"')
+
     def test_a_stale_readme_sample_fails(self):
         self.edit("skills/infographic/styles/clean-editorial.md", "subtle drop shadows", "soft shadows")
         self.expect_failure("README.md", "sample prompt is out of date")

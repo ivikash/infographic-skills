@@ -9,6 +9,7 @@ bcg
 deloitte
 harvard
 hbr
+stanford
 kurzgesagt
 stripe press
 excalidraw

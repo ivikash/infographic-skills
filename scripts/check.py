@@ -14,9 +14,12 @@ Exit code 0 means every check passed. Exit code 1 lists what failed.
 """
 
 import argparse
+import contextlib
 import importlib.util
+import io
 import json
 import re
+import shlex
 import sys
 from pathlib import Path
 
@@ -26,6 +29,8 @@ NAME = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
 LEFTOVER = re.compile(r"\{[a-z][a-z0-9_]*\}|\[\[|\]\]")
 LETTER_CASE = re.compile(r"capital|upper.?case|all.caps|lower.?case", re.I)
 SAMPLE = re.compile(r"(<!-- sample:start -->\n).*?(<!-- sample:end -->)", re.S)
+GALLERY_PICTURE = re.compile(r'<img src="(examples/[^"]+)"')
+GALLERY_COMMAND = re.compile(r"`python3 scripts/build_prompt\.py ([^`]+)`")
 TEXT_SUFFIXES = {".md", ".json", ".py", ".txt", ".yml", ".yaml"}
 
 TYPE_KEYS = ("name", "summary", "groups", "points", "default_layout")
@@ -50,6 +55,7 @@ class Check:
         self.failures = []
         self.files = 0
         self.prompts = 0
+        self.commands = 0
 
     def fail(self, path, message):
         self.failures.append(f"{Path(path).relative_to(self.root)}: {message}")
@@ -229,6 +235,30 @@ class Check:
                 if re.search(rf"(?<![a-z]){re.escape(word)}(?![a-z])", text):
                     self.fail(path, f'"{word}" is a blocked word. Describe the look instead')
 
+    def check_gallery(self):
+        """Every gallery picture exists, is shown, and its command builds."""
+        readme_path = self.root / "README.md"
+        section = readme_path.read_text(encoding="utf-8").partition("\n## Gallery\n")[2]
+        section = section.partition("\n## ")[0]
+        shown = set(GALLERY_PICTURE.findall(section))
+        for source in sorted(shown):
+            if not (self.root / source).is_file():
+                self.fail(readme_path, f"the gallery shows `{source}`, which is not a file")
+        folder = self.root / "examples"
+        for path in sorted(folder.iterdir()) if folder.is_dir() else []:
+            if f"examples/{path.name}" not in shown:
+                self.fail(path, "this picture is not shown in the README gallery")
+        for command in GALLERY_COMMAND.findall(section):
+            arguments = shlex.split(command)
+            arguments[0] = str(self.skill / arguments[0])
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = self.builder.main(arguments)
+            if code != 0:
+                self.fail(readme_path, f"gallery command `{command}` does not build: {err.getvalue().strip()}")
+            else:
+                self.commands += 1
+
     def check_copies(self, write):
         """The catalog and the README sample are copies. Keep them equal."""
         catalog_path = self.skill / "CATALOG.md"
@@ -266,12 +296,16 @@ def main(argv=None):
         check.check_builds(types)
     if not check.failures:
         check.check_copies(args.write)
+        check.check_gallery()
     if check.failures:
         print(f"FAIL: {len(check.failures)} problem(s)")
         for number, failure in enumerate(check.failures, 1):
             print(f"  {number}. {failure}")
         return 1
-    print(f"OK: {check.files} definition files checked, {check.prompts} prompts built")
+    print(
+        f"OK: {check.files} definition files checked, {check.prompts} prompts built, "
+        f"{check.commands} gallery commands built"
+    )
     return 0
 
 
