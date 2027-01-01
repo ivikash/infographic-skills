@@ -25,16 +25,16 @@ Fifteen pictures made with Gemini. Each one came from the hand-written prompt th
 <br><code>python3 scripts/build_prompt.py examples/versus.json --layout iceberg --style flat-vector</code>
 </td>
 <td width="50%" valign="top">
-<img src="examples/versus-side-by-side-blueprint-dark.jpg" alt="Blueprint with a single gear and lever on the left and a clockwork engine on the right">
-<br><b>2. Versus, side-by-side, blueprint, dark</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --style blueprint --theme dark</code>
+<img src="examples/versus-side-by-side-sketchnote-light.jpg" alt="Hand-drawn comparison with a toolbox on the left and a loop of doodles on the right">
+<br><b>2. Versus, side-by-side, sketchnote</b>
+<br><code>python3 scripts/build_prompt.py examples/versus.json --style sketchnote</code>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="examples/versus-side-by-side-sketchnote-light.jpg" alt="Hand-drawn comparison with a toolbox on the left and a loop of doodles on the right">
-<br><b>3. Versus, side-by-side, sketchnote</b>
-<br><code>python3 scripts/build_prompt.py examples/versus.json --style sketchnote</code>
+<img src="examples/versus-side-by-side-blueprint-dark.jpg" alt="Blueprint with a single gear and lever on the left and a clockwork engine on the right">
+<br><b>3. Versus, side-by-side, blueprint, dark</b>
+<br><code>python3 scripts/build_prompt.py examples/versus.json --style blueprint --theme dark</code>
 </td>
 <td width="50%" valign="top">
 <img src="examples/levels-pyramid-glass-3d-dark.jpg" alt="Glowing frosted-glass pyramid on a dark background with callout cards on both sides">
@@ -49,16 +49,16 @@ Fifteen pictures made with Gemini. Each one came from the hand-written prompt th
 <br><code>python3 scripts/build_prompt.py examples/levels.json</code>
 </td>
 <td width="50%" valign="top">
-<img src="examples/levels-staircase-clean-editorial-light.jpg" alt="Five colored steps rising from the bottom left to the top right">
-<br><b>6. Levels, staircase, clean-editorial</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --layout staircase</code>
+<img src="examples/levels-pyramid-sketchnote-light.jpg" alt="Hand-drawn pyramid on a dot-grid page with pastel marker fills and doodles">
+<br><b>6. Levels, pyramid, sketchnote</b>
+<br><code>python3 scripts/build_prompt.py examples/levels.json --style sketchnote</code>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="examples/levels-pyramid-sketchnote-light.jpg" alt="Hand-drawn pyramid on a dot-grid page with pastel marker fills and doodles">
-<br><b>7. Levels, pyramid, sketchnote</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --style sketchnote</code>
+<img src="examples/levels-winding-path-sketchnote-light.jpg" alt="Hand-drawn winding path through five numbered stations with doodles">
+<br><b>7. Levels, winding-path, sketchnote, 16:9</b>
+<br><code>python3 scripts/build_prompt.py examples/levels.json --layout winding-path --style sketchnote --ratio 16:9</code>
 </td>
 <td width="50%" valign="top">
 <img src="examples/levels-pyramid-academic-editorial-light.jpg" alt="Pyramid on ivory paper with a serif title, charcoal tiers and a crimson apex">
@@ -68,14 +68,14 @@ Fifteen pictures made with Gemini. Each one came from the hand-written prompt th
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="examples/levels-winding-path-sketchnote-light.jpg" alt="Hand-drawn winding path through five numbered stations with doodles">
-<br><b>9. Levels, winding-path, sketchnote, 16:9</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --layout winding-path --style sketchnote --ratio 16:9</code>
+<img src="examples/levels-pyramid-whiteboard-sketch-light.jpg" alt="Sketchy whiteboard pyramid with cross-hatched pastel tiers and handwritten labels">
+<br><b>9. Levels, pyramid, whiteboard-sketch</b>
+<br><code>python3 scripts/build_prompt.py examples/levels.json --style whiteboard-sketch</code>
 </td>
 <td width="50%" valign="top">
-<img src="examples/levels-pyramid-whiteboard-sketch-light.jpg" alt="Sketchy whiteboard pyramid with cross-hatched pastel tiers and handwritten labels">
-<br><b>10. Levels, pyramid, whiteboard-sketch</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --style whiteboard-sketch</code>
+<img src="examples/levels-staircase-clean-editorial-light.jpg" alt="Five colored steps rising from the bottom left to the top right">
+<br><b>10. Levels, staircase, clean-editorial</b>
+<br><code>python3 scripts/build_prompt.py examples/levels.json --layout staircase</code>
 </td>
 </tr>
 <tr>
