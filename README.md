@@ -15,7 +15,7 @@ Every layout works with every style. The default style is `clean-editorial` in t
 
 ## Gallery
 
-Fifteen pictures made with Gemini. Each one came from the hand-written prompt that its layout and style were taken from, so the words in a picture differ from the example files. The command under a picture builds the skill's own prompt for the same layout and style. Run the commands from `skills/infographic`. Pictures 8 and 11 have their footer line cropped. Steps and List have no picture yet.
+Fifteen pictures made with Gemini. Each one came from the hand-written prompt that its layout and style were taken from, so the words in a picture differ from the example files. The command under a picture builds the skill's own prompt for the same layout and style. Run the commands from `skills/infographic`. Pictures 9 and 11 have their footer line cropped. Steps and List have no picture yet.
 
 <table>
 <tr>
@@ -61,16 +61,16 @@ Fifteen pictures made with Gemini. Each one came from the hand-written prompt th
 <br><code>python3 scripts/build_prompt.py examples/levels.json --layout winding-path --style sketchnote --ratio 16:9</code>
 </td>
 <td width="50%" valign="top">
-<img src="examples/levels-pyramid-academic-editorial-light.jpg" alt="Pyramid on ivory paper with a serif title, charcoal tiers and a crimson apex">
-<br><b>8. Levels, pyramid, academic-editorial</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --style academic-editorial</code>
+<img src="examples/levels-pyramid-whiteboard-sketch-light.jpg" alt="Sketchy whiteboard pyramid with cross-hatched pastel tiers and handwritten labels">
+<br><b>8. Levels, pyramid, whiteboard-sketch</b>
+<br><code>python3 scripts/build_prompt.py examples/levels.json --style whiteboard-sketch</code>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="examples/levels-pyramid-whiteboard-sketch-light.jpg" alt="Sketchy whiteboard pyramid with cross-hatched pastel tiers and handwritten labels">
-<br><b>9. Levels, pyramid, whiteboard-sketch</b>
-<br><code>python3 scripts/build_prompt.py examples/levels.json --style whiteboard-sketch</code>
+<img src="examples/levels-pyramid-academic-editorial-light.jpg" alt="Pyramid on ivory paper with a serif title, charcoal tiers and a crimson apex">
+<br><b>9. Levels, pyramid, academic-editorial</b>
+<br><code>python3 scripts/build_prompt.py examples/levels.json --style academic-editorial</code>
 </td>
 <td width="50%" valign="top">
 <img src="examples/levels-staircase-clean-editorial-light.jpg" alt="Five colored steps rising from the bottom left to the top right">
