@@ -1,7 +1,7 @@
 ---
 name: sketchnote
 summary: Hand-drawn notebook page in fine-liner ink with pastel highlighter.
-ratio: 4:5
+ratio: "4:5"
 medium: a hand-drawn sketchnote
 lettering: in bold marker lettering at the top
 fill: a patch of pastel marker shading

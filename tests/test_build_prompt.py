@@ -350,6 +350,15 @@ class RepositoryCheck(unittest.TestCase):
                   "examples/versus.json --layout glacier --style flat-vector -->")
         self.expect_failure("README.md", "does not build", 'no versus layout named "glacier"')
 
+    def test_a_description_that_breaks_yaml_fails(self):
+        self.edit("skills/infographic/SKILL.md", "each with its own layouts. The types are Levels",
+                  "each with its own layouts: Levels")
+        self.expect_failure("SKILL.md", "breaks a YAML reader")
+
+    def test_a_ratio_without_quotes_fails(self):
+        self.edit("skills/infographic/styles/blueprint.md", 'ratio: "16:9"', "ratio: 16:9")
+        self.expect_failure("styles/blueprint.md", "reads as a number in YAML")
+
     def test_a_stale_readme_sample_fails(self):
         self.edit("skills/infographic/styles/clean-editorial.md", "subtle drop shadows", "soft shadows")
         self.expect_failure("README.md", "sample prompt is out of date")

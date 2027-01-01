@@ -53,7 +53,8 @@ class Problem(Exception):
 def read_definition(path):
     """Return (meta, sections) of one type, layout or style file.
 
-    meta holds the `key: value` lines between the two --- lines. sections
+    meta holds the `key: value` lines between the two --- lines, with the
+    double quotes around a value removed. sections
     maps each lower-cased `## Heading` to its text joined into one line.
     """
     path = Path(path)
@@ -68,7 +69,10 @@ def read_definition(path):
         key, colon, value = line.partition(":")
         if not colon:
             raise Problem(f"{path.name}: expected `key: value`, found `{line}`")
-        meta[key.strip()] = value.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] == '"':
+            value = value[1:-1]
+        meta[key.strip()] = value
     sections = {}
     current = None
     for line in COMMENT.sub("", body).splitlines():

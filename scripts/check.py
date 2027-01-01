@@ -29,6 +29,8 @@ NAME = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
 LEFTOVER = re.compile(r"\{[a-z][a-z0-9_]*\}|\[\[|\]\]")
 LETTER_CASE = re.compile(r"capital|upper.?case|all.caps|lower.?case", re.I)
 SAMPLE = re.compile(r"(<!-- sample:start -->\n).*?(<!-- sample:end -->)", re.S)
+UNSAFE_YAML = re.compile(r": | #|:$")
+YAML_NUMBER = re.compile(r"\d+:\d+")
 GALLERY_PICTURE = re.compile(r'<img src="(examples/[^"]+)"')
 GALLERY_COMMAND = re.compile(r"<!-- command: python3 scripts/build_prompt\.py (.+?) -->")
 GALLERY_REQUEST = re.compile(r"<br>([A-Z][^<\n]+)\n<!-- command:")
@@ -236,6 +238,27 @@ class Check:
                 if re.search(rf"(?<![a-z]){re.escape(word)}(?![a-z])", text):
                     self.fail(path, f'"{word}" is a blocked word. Describe the look instead')
 
+    def check_yaml_safety(self):
+        """GitHub and skill installers read each --- block as YAML. Keep it valid."""
+        for path in sorted(self.root.rglob("*.md")):
+            if ".git" in path.parts:
+                continue
+            text = path.read_text(encoding="utf-8")
+            if not text.startswith("---\n"):
+                continue
+            for line in text[4:].partition("\n---\n")[0].splitlines():
+                key, colon, value = line.partition(":")
+                value = value.strip()
+                if not colon or not value:
+                    continue
+                if len(value) >= 2 and value[0] == value[-1] == '"':
+                    if '"' in value[1:-1] or "\\" in value:
+                        self.fail(path, f"`{key}:` is in double quotes, so it must hold no double quote and no backslash")
+                elif UNSAFE_YAML.search(value) or value[0] in "[]{}>|*&!%@`'\"#,?-":
+                    self.fail(path, f"`{key}:` breaks a YAML reader. Reword the value so no colon is followed by a space")
+                elif YAML_NUMBER.fullmatch(value):
+                    self.fail(path, f'`{key}: {value}` reads as a number in YAML. Write it as "{value}"')
+
     def check_gallery(self):
         """Every gallery picture exists, is shown, and its command builds."""
         readme_path = self.root / "README.md"
@@ -295,6 +318,7 @@ def main(argv=None):
     check.check_defaults()
     check.check_skill_header(types)
     check.check_blocked_words()
+    check.check_yaml_safety()
     if not check.failures:
         check.check_builds(types)
     if not check.failures:

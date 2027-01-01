@@ -1,7 +1,7 @@
 ---
 name: flat-vector
 summary: Flat editorial illustration in rich blues with simple geometric shapes.
-ratio: 4:5
+ratio: "4:5"
 medium: a clean flat-vector editorial
 lettering: in crisp bold sans-serif at the top
 fill: a flat shape in one rich solid color

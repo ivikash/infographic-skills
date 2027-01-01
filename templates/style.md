@@ -1,7 +1,7 @@
 ---
 name: your-style-name
 summary: One line that says what the look is. It is shown in the catalog.
-ratio: 4:5
+ratio: "4:5"
 medium: a clean, modern editorial vector
 lettering: in bold sans-serif type at the top
 fill: a distinct muted color block
@@ -21,7 +21,8 @@ How to fill this file. Text inside a comment like this one never reaches a promp
    - fill       Each tier is <fill>.
    - icon       ... with <icon> inside it.
    - line       ... connected by <line>.
-3. `ratio:` is the shape this look suits best, as width:height.
+3. `ratio:` is the shape this look suits best, as width:height in double quotes.
+   Without the quotes a YAML reader takes 4:5 for a number.
 4. Describe the look in plain words. Name no company, publication, studio,
    designer, product or typeface.
 -->

@@ -1,6 +1,6 @@
 ---
 name: infographic
-description: Writes an image-model prompt for an infographic, and makes the image when the agent has an image tool. Four types, each with its own layouts: Levels (points ranked lowest to highest), Steps (a how-to or process in order), List (points in no order) and Versus (two things side by side). Every type works in any named style, in a light or dark theme. Use when asked for an infographic, a how-to or step-by-step picture, tips or kinds of a thing as a picture, a pyramid of levels, an "X vs Y" picture, or a prompt for one.
+description: Writes an image-model prompt for an infographic, and makes the image when the agent has an image tool. It draws four types, each with its own layouts. The types are Levels (points ranked lowest to highest), Steps (a how-to or process in order), List (points in no order) and Versus (two things side by side). Every type works in any named style, in a light or dark theme. Use when asked for an infographic, a how-to or step-by-step picture, tips or kinds of a thing as a picture, a pyramid of levels, an "X vs Y" picture, or a prompt for one.
 license: MIT
 ---
 

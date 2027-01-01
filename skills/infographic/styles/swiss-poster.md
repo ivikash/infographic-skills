@@ -1,7 +1,7 @@
 ---
 name: swiss-poster
 summary: Typographic poster on a strict grid in black, off-white and signal red.
-ratio: 4:5
+ratio: "4:5"
 medium: a bold Swiss International Typographic Style poster
 lettering: in giant bold grotesque sans-serif type
 fill: a solid block of black or signal red

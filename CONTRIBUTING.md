@@ -55,6 +55,7 @@ Add a type when no existing type can hold the content without saying something f
 | 6 | No word from [scripts/blocked-words.txt](scripts/blocked-words.txt) | A style describes a look in plain words. It names no company, publication, studio, designer, product or typeface |
 | 7 | Every type builds with every layout, style and theme | A new file must not break a combination it has never seen |
 | 8 | `CATALOG.md` and the sample in `README.md` match the files | They are copies. `--write` refreshes them |
+| 9 | Every `---` block at the top of a file is valid YAML: no colon followed by a space inside a value, and a ratio in double quotes | GitHub and skill installers read that block as YAML. One bad line hides the skill from an agent |
 
 The same check runs on every pull request.
 

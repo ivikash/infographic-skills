@@ -1,7 +1,7 @@
 ---
 name: tech-gradient
 summary: Corporate tech look with flat icons and a teal-to-emerald gradient.
-ratio: 16:9
+ratio: "16:9"
 medium: a clean corporate tech
 lettering: in crisp modern sans-serif at the top
 fill: a flat rounded shape in a teal-to-emerald gradient

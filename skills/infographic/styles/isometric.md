@@ -1,7 +1,7 @@
 ---
 name: isometric
 summary: Matte 3D isometric illustration with studio lighting.
-ratio: 1:1
+ratio: "1:1"
 medium: a clean 3D isometric vector illustration
 lettering: in a bold geometric sans-serif at the top
 fill: a soft matte 3D block

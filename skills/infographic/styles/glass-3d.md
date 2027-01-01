@@ -1,7 +1,7 @@
 ---
 name: glass-3d
 summary: Frosted-glass 3D shapes lit from within, with sharp callout cards.
-ratio: 16:9
+ratio: "16:9"
 medium: a sleek 3D isometric
 lettering: in clean sans-serif text at the top left
 fill: a translucent frosted-glass layer lit softly from within

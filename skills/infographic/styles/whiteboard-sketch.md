@@ -1,7 +1,7 @@
 ---
 name: whiteboard-sketch
 summary: Digital whiteboard diagram with wobbly outlines and cross-hatched pastel fills.
-ratio: 16:9
+ratio: "16:9"
 medium: a digital whiteboard sketch
 lettering: in a neat, slightly rounded handwritten font at the top
 fill: a rough cross-hatched pastel fill inside a sketchy outline

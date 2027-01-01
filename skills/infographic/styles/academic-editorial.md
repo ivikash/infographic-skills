@@ -1,7 +1,7 @@
 ---
 name: academic-editorial
 summary: Print-journal look on ivory paper with a serif title and a crimson accent.
-ratio: 4:5
+ratio: "4:5"
 medium: an authoritative academic editorial
 lettering: in a bold classic serif at the top with a thin crimson accent bar below it
 fill: a refined flat block in one step of a monochrome gradient

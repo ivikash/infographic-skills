@@ -1,7 +1,7 @@
 ---
 name: blueprint
 summary: Engineering drawing with line art, dimension markers and a drafting frame.
-ratio: 16:9
+ratio: "16:9"
 medium: an architectural blueprint-style
 lettering: in clean technical drafting lettering at the top
 fill: a technical line-art outline with light hatching

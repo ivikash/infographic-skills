@@ -1,7 +1,7 @@
 ---
 name: developer-schematic
 summary: Developer architecture schematic with monospace labels and two accent colors.
-ratio: 16:9
+ratio: "16:9"
 medium: a developer architecture schematic
 lettering: in bold monospace type at the top
 fill: a thin outlined panel with a faint tint
